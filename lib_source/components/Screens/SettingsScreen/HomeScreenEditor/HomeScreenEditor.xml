@@ -1,0 +1,37 @@
+<component name="HomeScreenEditor" extends="Group">
+    <interface>
+        <field id="value" type="array" onChange="OnValueChange" />
+        <field id="save" type="boolean" alwaysNotify="true" />
+        <field id="appController" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/HomeScreenEditor/HomeScreenEditor_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/HomeScreenEditor/HomeScreenEditor.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1280" height="720" color="#000000" opacity="0.5" />
+        <Rectangle width="960" height="600" translation="[160,60]" color="#121318">
+            <CheckList id="checkList" vertFocusAnimationStyle="floatingFocus" translation="[164,40]">
+                <ContentNode role="content" />
+            </CheckList>
+            <ButtonEx id="moveUpButton" iconVisible="false" anchor="[0.5,0.5]" text="Move up" minWidth="220" translation="[750,220]" />
+            <ButtonEx id="moveDownButton" iconVisible="false" anchor="[0.5,0.5]" text="Move down" minWidth="220" translation="[750,300]" />
+            <ButtonEx id="saveButton" iconVisible="false" text="Save" padding="[30,30]" translation="[340,500]" />
+            <ButtonEx id="closeButton" iconVisible="false" text="Close" padding="[30,30]" translation="[496,500]" />
+        </Rectangle>
+    </children>
+</component>

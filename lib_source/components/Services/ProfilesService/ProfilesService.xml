@@ -1,0 +1,46 @@
+<component name="ProfilesService" extends="Node">
+    <interface>
+        <field id="__version" type="integer" value="1" />
+        <field id="currentProfile" type="node" />
+        <field id="currentProfileChanged" type="boolean" alwaysNotify="true" />
+        <field id="onProfileLogout" type="boolean" alwaysNotify="true" />
+        <field id="content" type="node" />
+        <field id="invidious" type="node" />
+        <field id="jobQueue" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <function name="GetProfilesDto" />
+        <function name="LoginWithProfile" />
+        <function name="LogoutWithProfile" />
+        <function name="LogoutWithProfiles" />
+        <function name="SetCurrentProfile" />
+        <function name="SaveUserProfilesToRegistry" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/ProfilesService/ProfilesService_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/ProfilesService/ProfilesService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ColorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ArrayUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContentNode/ProfileContentAuthTokenUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <ContentNode id="ProfilesContent">
+            <ContentNode>
+                <ProfileContentNode type="login" />
+            </ContentNode>
+        </ContentNode>
+    </children>
+</component>

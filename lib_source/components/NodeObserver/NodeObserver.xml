@@ -1,0 +1,12 @@
+<component name="NodeObserver" extends="Node">
+    <interface>
+        <field id="target" type="assocarray" />
+        <field id="changed" type="boolean" />
+        <field id="nodeDestroy" type="boolean" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/NodeObserver/NodeObserver.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

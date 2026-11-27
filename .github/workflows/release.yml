@@ -1,0 +1,59 @@
+name: Build and Release RokuTube OTA
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag (e.g. v1.0.1)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve version and update lib manifest
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          CLEAN_VER="${TAG#v}"
+          IFS='.' read -r MAJOR MINOR BUILD <<< "$CLEAN_VER"
+          MAJOR=${MAJOR:-1}
+          MINOR=${MINOR:-0}
+          BUILD=${BUILD:-0}
+          printf -v BUILD_PAD "%05d" "$((10#$BUILD))"
+          SHA=$(git rev-parse --short HEAD)
+
+          sed -i "s/^major_version=.*/major_version=$MAJOR/" lib_source/manifest
+          sed -i "s/^minor_version=.*/minor_version=$MINOR/" lib_source/manifest
+          sed -i "s/^build_version=.*/build_version=$BUILD_PAD/" lib_source/manifest
+          sed -i "s/^git_commit_sha=.*/git_commit_sha=$SHA/" lib_source/manifest
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Build playlet-lib.zip (OTA) and RokuTube-by-wastrike.zip
+        run: python build.py
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "RokuTube by wastrike ${{ steps.meta.outputs.tag }}"
+          files: |
+            dist/playlet-lib.zip
+            dist/RokuTube-by-wastrike.zip
+          generate_release_notes: true

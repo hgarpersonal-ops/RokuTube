@@ -1,0 +1,6 @@
+<component name="LoadingContentNode" extends="ContentNode">
+    <interface>
+        <field id="type" type="string" value="loading" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

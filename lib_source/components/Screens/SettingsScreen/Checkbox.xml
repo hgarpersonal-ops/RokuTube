@@ -1,0 +1,15 @@
+<component name="Checkbox" extends="CheckList">
+    <interface>
+        <field id="title" type="string" alias="checkboxNode.title" onChange="OnTitleChange" />
+        <field id="value" type="boolean" onChange="OnValueChange" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/Checkbox.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <ContentNode role="content">
+            <ContentNode id="checkboxNode" title="" />
+        </ContentNode>
+    </children>
+</component>

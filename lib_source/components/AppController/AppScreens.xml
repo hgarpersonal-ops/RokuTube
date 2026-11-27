@@ -1,0 +1,15 @@
+<component name="AppScreens" extends="Group">
+    <interface>
+        <field id="animateToPosition" type="float" onChange="OnAnimateToPosition" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/AppController/AppScreens.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Animation id="scrollAnimation" duration="0.28" easeFunction="outCubic">
+            <Vector2DFieldInterpolator id="scrollAnimationInterpolator" key="[ 0.0, 0.5, 1.0 ]" fieldToInterp="AppScreens.translation" />
+        </Animation>
+    </children>
+</component>

@@ -1,0 +1,54 @@
+<component name="PlaylistView" extends="Group">
+    <interface>
+        <field id="content" type="node" onChange="OnContentSet" />
+        <field id="isLoading" type="boolean" onChange="OnLoadingChanged" />
+        <field id="appController" type="node" />
+        <field id="invidious" type="node" />
+        <field id="jobQueue" type="node" />
+        <field id="videoQueue" type="node" />
+        <field id="bookmarksService" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <field id="supportsContextMenu" type="boolean" value="true" />
+        <function name="OpenPlaylistChannel" />
+        <function name="OpenVideoChannel" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+        <function name="GetContextMenuOptionsForItem" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/PlaylistView/PlaylistView_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/PlaylistView/PlaylistView.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousToContentNode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/LocaleUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/LongPress.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContextMenu/ContextMenuUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ChannelView/ChannelUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1280" height="720" color="0x0A0B0E" />
+        <Poster id="backgroundSmall" width="1280" height="720" blendColor="0x26262E" />
+        <Poster id="background" width="1280" height="720" blendColor="0x26262E">
+            <LayoutGroup itemSpacings="[5,5,20]" translation="[65,90]">
+                <Label id="titleLabel" width="500" maxLines="3" wrap="true" color="#F5F5F7">
+                    <Font role="font" uri="font:MediumSystemFontFile" size="36" />
+                </Label>
+                <Label id="subtitleLabel" width="500" maxLines="2" wrap="true" color="#D0D2DC" font="font:SmallestBoldSystemFont" />
+                <Label id="updatedLabel" width="500" color="#9A9CA8" font="font:SmallestSystemFont" />
+                <Label id="descriptionLabel" width="500" maxLines="10" wrap="true" color="#B0B3BE" font="font:SmallestSystemFont" />
+            </LayoutGroup>
+            <BusySpinner id="busySpinner" spinInterval="1" translation="[45,620]" visible="false" />
+            <MarkupGrid id="list" itemComponentName="PlaylistViewCell" itemSize="[550,106]" itemSpacing="[0,20]" numColumns="1" numRows="5" vertFocusAnimationStyle="floatingFocus" translation="[620,90]" focusBitmapUri="pkg:/images/focus-glow-padding-42.$$RES$$.9.png" focusBitmapBlendColor="0xE50914FF" />
+        </Poster>
+    </children>
+</component>

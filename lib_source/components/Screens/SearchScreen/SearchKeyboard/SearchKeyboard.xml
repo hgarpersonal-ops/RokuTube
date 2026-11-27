@@ -1,0 +1,21 @@
+<component name="SearchKeyboard" extends="DynamicCustomKeyboard">
+    <interface>
+        <field id="preferences" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <function name="keySelected" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SearchScreen/SearchKeyboard/SearchKeyboard_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SearchScreen/SearchKeyboard/SearchKeyboard.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

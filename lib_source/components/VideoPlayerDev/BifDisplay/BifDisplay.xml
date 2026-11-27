@@ -1,0 +1,25 @@
+<component name="BifDisplay" extends="Group">
+    <interface>
+        <field id="transportMode" type="integer" value="0" />
+        <field id="cursorMs" type="integer" value="0" />
+        <field id="tileSet" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayerDev/BifDisplay/BifDisplay.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayerDev/TransportController.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle id="bifBackdrop" translation="[0, -430]" width="1280" height="720" color="0x000000FF" />
+        <Poster id="bifSideL2" translation="[-36, 42]" width="250" height="141" opacity="0.15" uri="pkg:/images/player/imageFootprint.9.png" loadDisplayMode="noScale" />
+        <Poster id="bifSideL1" translation="[226, 42]" width="250" height="141" opacity="0.15" uri="pkg:/images/player/imageFootprint.9.png" loadDisplayMode="noScale" />
+        <Poster id="bifSideR1" translation="[804, 42]" width="250" height="141" opacity="0.15" uri="pkg:/images/player/imageFootprint.9.png" loadDisplayMode="noScale" />
+        <Poster id="bifSideR2" translation="[1066, 42]" width="250" height="141" opacity="0.15" uri="pkg:/images/player/imageFootprint.9.png" loadDisplayMode="noScale" />
+        <Poster id="bifTileL2" loadDisplayMode="scaleToFill" />
+        <Poster id="bifTileL1" loadDisplayMode="scaleToFill" />
+        <Poster id="bifTileC" loadDisplayMode="scaleToFill" />
+        <Poster id="bifCenterGradient" translation="[488, 12]" width="304" height="171" uri="pkg:/images/player/PauseGradientThumbnail.png" loadDisplayMode="noScale" />
+        <Poster id="bifFrame" translation="[476, 0]" width="328" height="196" uri="pkg:/images/player/focus_grid.$$RES$$.9.png" loadDisplayMode="noScale" />
+        <Poster id="bifTileR1" loadDisplayMode="scaleToFill" />
+        <Poster id="bifTileR2" loadDisplayMode="scaleToFill" />
+    </children>
+</component>

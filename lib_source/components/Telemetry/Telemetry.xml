@@ -1,0 +1,34 @@
+<component name="Telemetry" extends="Task">
+    <interface>
+        <field id="enabled" type="boolean" />
+        <field id="applicationInfo" type="node" />
+        <field id="preferences" type="node" />
+        <field id="LogInfo" type="string" alwaysNotify="true" />
+        <field id="LogWarn" type="string" alwaysNotify="true" />
+        <field id="LogError" type="string" alwaysNotify="true" />
+        <field id="LogEvent" type="assocarray" alwaysNotify="true" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Telemetry/Telemetry_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Telemetry/Telemetry.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Telemetry/Sentry.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpClient.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CancellationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpCache.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Telemetry/LastExitCrash.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

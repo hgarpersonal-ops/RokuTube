@@ -1,0 +1,25 @@
+<component name="InvidiousPublicInstances" extends="Group">
+    <interface>
+        <field id="instance" type="string" />
+        <field id="width" type="float" onChange="OnWidthChange" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/InvidiousInstance/InvidiousPublicInstances/InvidiousPublicInstances.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <BusySpinner id="busySpinner" spinInterval="1" translation="[380,96]" />
+        <Label id="failedLabel" text="Failed to load Invidious public instances" horizAlign="center" translation="[0,60]" width="960" />
+        <ButtonEx id="refreshButton" iconVisible="false" text="Refresh" anchor="[0.5,0]" padding="[30,30]" translation="[430,130]" />
+        <InvidiousPublicInstancesListItem id="instancesHeader" />
+        <MarkupGrid id="instances" itemComponentName="InvidiousPublicInstancesListItem" itemSize="[810,16]" itemSpacing="[0,20]" numColumns="1" numRows="7" vertFocusAnimationStyle="floatingFocus" translation="[0,46]" focusBitmapUri="pkg:/images/white-border.$$RES$$.9.png" />
+    </children>
+</component>

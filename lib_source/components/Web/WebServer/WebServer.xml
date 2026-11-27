@@ -1,0 +1,70 @@
+<component name="WebServer" extends="Task">
+    <interface>
+        <field id="maxConnections" type="integer" value="10" />
+        <field id="maxRequestLength" type="integer" value="2097152" />
+        <field id="packageName" type="string" value="Roku app" />
+        <field id="port" type="integer" value="8888" />
+        <field id="serverName" type="string" value="Roku Server" />
+        <field id="timeoutInMs" type="integer" value="30000" />
+        <field id="isRunning" type="boolean" />
+        <field id="webSocketBroadcast" type="string" alwaysNotify="true" />
+        <field id="shouldQuit" type="boolean" alwaysNotify="true" />
+        <function name="StartServer" />
+        <function name="StopServer" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/WebServer.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Middleware/HttpDefaultRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Http/HttpServer.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/WebSockets/WebSocketServer.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/WebSockets/WebSocketConnection.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/WebSockets/WebSocketFrame.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Http/HttpUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Http/HttpSettings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Http/HttpRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Http/HttpResponse.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Http/HttpConnection.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Http/HttpRequest.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ByteArrayUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/OptionUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpClient.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CancellationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpCache.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/LiveStreamInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/InnertubeService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ObjectUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SubscriptionEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Context.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchFilters.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/protos/params.proto.gen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Encoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Decoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryWriter.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryReader.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Parser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NodesParser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/ResolveUrlEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PlayerEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PoTokens.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PostLiveDvrInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OTFSegmentInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OAuth.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NextEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/GetDrmLicenseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/BrowseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContentNode/ProfileContentAuthTokenUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

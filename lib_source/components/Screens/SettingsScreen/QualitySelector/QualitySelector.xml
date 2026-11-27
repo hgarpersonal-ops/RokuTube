@@ -1,0 +1,43 @@
+<component name="QualitySelector" extends="Group">
+    <interface>
+        <field id="value" type="string" onChange="OnValueChange" />
+        <field id="save" type="boolean" alwaysNotify="true" />
+        <field id="appController" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/QualitySelector/QualitySelector_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/QualitySelector/QualitySelector.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CodecCapabilities.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1280" height="720" color="#000000" opacity="0.5" />
+        <Rectangle width="780" height="640" translation="[250,40]" color="#121318">
+            <CheckList id="checkList" vertFocusAnimationStyle="floatingFocus" translation="[220,70]">
+                <ContentNode role="content">
+                    <ContentNode id="auto" title="Auto" />
+                    <ContentNode id="1080p" title="1080p" />
+                    <ContentNode id="720p" title="720p" />
+                    <ContentNode id="480p" title="480p" />
+                    <ContentNode id="360p" title="360p" />
+                    <ContentNode id="240p" title="240p" />
+                    <ContentNode id="144p" title="144p" />
+                </ContentNode>
+            </CheckList>
+            <ButtonEx id="saveButton" iconVisible="false" text="Save" padding="[30,30]" translation="[340,555]" />
+            <ButtonEx id="closeButton" iconVisible="false" text="Close" padding="[30,30]" translation="[496,555]" />
+        </Rectangle>
+    </children>
+</component>

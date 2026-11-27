@@ -1,0 +1,12 @@
+# Build artifacts
+lib/playlet-lib.zip
+dist/
+*.zip
+
+# Backup / editor scratch files
+*.bak
+*.modified
+*.orig
+__pycache__/
+.DS_Store
+Thumbs.db

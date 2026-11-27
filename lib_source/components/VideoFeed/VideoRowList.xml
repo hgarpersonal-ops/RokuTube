@@ -1,0 +1,46 @@
+<component name="VideoRowList" extends="RowList">
+    <interface>
+        <field id="appController" type="node" />
+        <field id="invidious" type="node" />
+        <field id="profilesService" type="node" />
+        <field id="videoQueue" type="node" />
+        <field id="bookmarksService" type="node" />
+        <field id="jobQueue" type="node" />
+        <field id="screen" type="node" />
+        <field id="feeds" type="array" onChange="OnFeedsChange" />
+        <field id="someContentReady" type="bool" alwaysNotify="true" />
+        <field id="onError" type="string" alwaysNotify="true" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="supportsContextMenu" type="boolean" value="true" />
+        <field id="dispose" type="boolean" alwaysNotify="true" onChange="OnDispose" />
+        <function name="OpenPlaylist" />
+        <function name="OpenChannel" />
+        <function name="OpenVideoChannel" />
+        <function name="OpenPlaylistChannel" />
+        <function name="Refresh" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+        <function name="GetContextMenuOptionsForItem" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoFeed/VideoRowList_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoFeed/VideoRowList.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/DisposableObserve.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousToContentNode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/LocaleUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/PlaylistView/PlaylistUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/LongPress.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContextMenu/ContextMenuUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ChannelView/ChannelUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

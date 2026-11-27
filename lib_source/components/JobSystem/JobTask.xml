@@ -1,0 +1,14 @@
+<component name="JobTask" extends="Task">
+    <interface>
+        <field id="ready" type="boolean" alwaysNotify="true" />
+        <field id="shutdown" type="boolean" />
+        <field id="request" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobTask.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobRequest.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

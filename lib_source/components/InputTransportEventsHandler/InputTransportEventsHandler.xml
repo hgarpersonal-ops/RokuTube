@@ -1,0 +1,11 @@
+<component name="InputTransportEventsHandler" extends="Node">
+    <interface>
+        <function name="HandleTransportEvent" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/InputTransportEventsHandler/InputTransportEventsHandler.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

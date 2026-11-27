@@ -1,0 +1,34 @@
+<component name="YouTubeAccountSelectionView" extends="Group">
+    <interface>
+        <field id="accessToken" type="assocarray" />
+        <field id="accounts" type="array" onChange="OnAccountsChanged" />
+        <field id="appController" type="node" />
+        <field id="profilesService" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/YouTubeAccountSelectionView/YouTubeAccountSelectionView_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/YouTubeAccountSelectionView/YouTubeAccountSelectionView.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/YouTubeLoginAccountItemUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1280" height="720" color="#000000" opacity="0.5" />
+        <Rectangle width="720" height="520" translation="[280,100]" color="#121318">
+            <Label width="720" horizAlign="center" translation="[0,45]" text="Who's watching?">
+                <Font role="font" uri="font:SystemFontFile" size="24" />
+            </Label>
+            <MarkupGrid id="accountList" itemComponentName="YouTubeAccountListItem" itemSize="[640,70]" itemSpacing="[0,20]" numColumns="1" numRows="4" vertFocusAnimationStyle="floatingFocus" translation="[40,120]" focusBitmapUri="pkg:/images/focus-glow-padding-42.$$RES$$.9.png" />
+        </Rectangle>
+    </children>
+</component>

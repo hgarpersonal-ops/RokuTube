@@ -1,0 +1,71 @@
+<component name="InvidiousInstanceControl" extends="LayoutGroup">
+    <interface>
+        <field id="displayText" type="string" alias="DisplayTextLabel.text" />
+        <field id="description" type="string" alias="DescriptionLabel.text" />
+        <field id="value" type="string" onChange="OnValueChange" />
+        <field id="appController" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindPreference" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/InvidiousInstance/InvidiousInstanceControl_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/InvidiousInstance/InvidiousInstanceControl.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/OptionUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpClient.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CancellationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpCache.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/LiveStreamInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/InnertubeService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ObjectUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SubscriptionEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Context.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchFilters.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/protos/params.proto.gen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Encoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Decoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryWriter.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryReader.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ByteArrayUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Parser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NodesParser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/ResolveUrlEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PlayerEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PoTokens.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PostLiveDvrInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OTFSegmentInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OAuth.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NextEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/GetDrmLicenseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/BrowseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContentNode/ProfileContentAuthTokenUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Label id="DisplayTextLabel" width="450" />
+        <Label id="DescriptionLabel" width="450" color="0xb4b4b4ff" wrap="true">
+            <Font role="font" uri="font:SystemFontFile" size="18" />
+        </Label>
+        <Button id="Button" iconUri="" focusedIconUri="" showFocusFootprint="true" minWidth="420" />
+    </children>
+</component>

@@ -1,0 +1,47 @@
+<component name="SearchScreen" extends="Group">
+    <interface>
+        <field id="navBar" type="node" />
+        <field id="invidious" type="node" />
+        <field id="appController" type="node" />
+        <field id="preferences" type="node" />
+        <field id="jobQueue" type="node" />
+        <field id="filters" type="assocarray" />
+        <field id="searchSuggestions" type="assocarray" onChange="OnSearchSuggestions" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SearchScreen/SearchScreen_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SearchScreen/SearchScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/LoadingScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/SearchHistory/SearchHistoryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ArrayUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Group id="container">
+            <ButtonEx id="filtersButton" translation="[155,64]" iconUri="pkg:/images/icons/filters.png" anchor="[0,0.5]" padding="[30,30]" text="Filters" />
+            <SearchKeyboard id="keyboard" translation="[630,102]" />
+            <ButtonGroup id="suggestions" focusable="false" minWidth="400" maxWidth="480" buttonHeight="50" translation="[125,100]" />
+            <VideoRowList itemComponentName="RowCell" id="rowList" focusable="false" translation="[0,620]" numRows="1" rowitemSize="[[350,196]]" rowItemSpacing="[[25,0]]" itemSize="[1280,326]" itemSpacing="[0,65]" rowLabelOffset="[[90,20]]" focusXOffset="[90]" showRowLabel="[true]" rowFocusAnimationStyle="floatingfocus" variableWidthItems="true" focusBitmapUri="pkg:/images/focus-glow-padding-30.$$RES$$.9.png" focusBitmapBlendColor="0xE50914FF" />
+            <Animation id="scrollAnimation" duration="0.28" easeFunction="outCubic">
+                <Vector2DFieldInterpolator id="scrollAnimationInterpolator" key="[ 0.0, 0.5, 1.0 ]" keyValue="[ [0.0,0.0], [0.0,-160.0], [0.0,-320.0]]" fieldToInterp="container.translation" />
+            </Animation>
+        </Group>
+    </children>
+</component>

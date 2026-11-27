@@ -1,0 +1,14 @@
+<component name="BaseJob" extends="Node">
+    <interface>
+        <field id="input" type="assocarray" />
+        <function name="Execute" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/BaseJob.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CancellationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="LatestLibVersionJob" extends="BaseJob">
+    <script type="text/brightscript" uri="pkg:/components/Services/ApplicationInfo/LatestLibVersionJob.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpClient.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpCache.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+</component>

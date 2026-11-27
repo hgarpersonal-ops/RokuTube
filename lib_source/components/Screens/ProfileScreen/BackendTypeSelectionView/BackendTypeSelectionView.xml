@@ -1,0 +1,38 @@
+<component name="BackendTypeSelectionView" extends="Group">
+    <interface>
+        <field id="selectedBackendType" type="string" />
+        <field id="appController" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/BackendTypeSelectionView/BackendTypeSelectionView_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/BackendTypeSelectionView/BackendTypeSelectionView.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1280" height="720" color="#000000" opacity="0.5" />
+        <Rectangle width="720" height="420" translation="[280,150]" color="#121318">
+            <Label width="720" horizAlign="center" translation="[0,38]" text="Select a service to login">
+                <Font role="font" uri="font:SystemFontFile" size="24" />
+            </Label>
+            <RowList id="BackendRowList" translation="[120,100]" numRows="2" rowitemSize="[[240,240]]" rowItemSpacing="[[0,0]]" itemSize="[500,500]" itemComponentName="BackendTypeRowListCell" rowFocusAnimationStyle="floatingfocus" focusBitmapUri="pkg:/images/focus-glow-padding-30.$$RES$$.9.png">
+                <ContentNode role="content">
+                    <ContentNode>
+                        <BackendTypeContentNode id="BackendTypeYouTube" title="YouTube" backendLogoUri="pkg:/images/youtube-logo.png" />
+                        <BackendTypeContentNode id="BackendTypeInvidious" title="Invidious" backendLogoUri="pkg:/images/invidious-logo.png" />
+                    </ContentNode>
+                </ContentNode>
+            </RowList>
+        </Rectangle>
+    </children>
+</component>

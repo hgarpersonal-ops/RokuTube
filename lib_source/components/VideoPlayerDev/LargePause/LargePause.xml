@@ -1,0 +1,23 @@
+<component name="LargePause" extends="Group">
+    <interface>
+        <field id="trigger" type="boolean" alwaysNotify="true" />
+        <field id="cancel" type="boolean" alwaysNotify="true" />
+        <field id="phase" type="integer" value="0" />
+        <field id="advance" type="boolean" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayerDev/LargePause/LargePause.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Animation id="scaleIn" duration="0.32" easeFunction="outQuart">
+            <FloatFieldInterpolator id="scaleInOpacity" key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="poster.opacity" />
+            <Vector2DFieldInterpolator id="scaleInScale" key="[0.0, 1.0]" keyValue="[[0.75,0.75],[1.0,1.0]]" fieldToInterp="poster.scale" />
+        </Animation>
+        <Animation id="shrinkOut" duration="0.24" easeFunction="inCubic">
+            <FloatFieldInterpolator id="shrinkOutOpacity" key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="poster.opacity" />
+            <Vector2DFieldInterpolator id="shrinkOutScale" key="[0.0, 1.0]" keyValue="[[1.0,1.0],[0.75,0.75]]" fieldToInterp="poster.scale" />
+        </Animation>
+        <Timer id="hold" duration="1.0" repeat="false" />
+        <Poster id="poster" visible="false" opacity="0" uri="pkg:/images/icons/player/LargePause.png" width="80" height="80" translation="[600, 320]" scaleRotateCenter="[40, 40]" scale="[0.75, 0.75]" blendColor="0xFFFFFFFF" loadDisplayMode="noScale" />
+    </children>
+</component>

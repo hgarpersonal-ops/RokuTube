@@ -1,0 +1,13 @@
+<component name="JobQueueTask" extends="Task">
+    <interface>
+        <field id="request" type="assocarray" />
+        <field id="shutdown" type="boolean" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobQueueTask.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

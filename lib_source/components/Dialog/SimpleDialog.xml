@@ -1,0 +1,8 @@
+<component name="SimpleDialog" extends="StandardMessageDialog">
+    <interface>
+        <field id="alwaysOnTop" type="boolean" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Dialog/SimpleDialog.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

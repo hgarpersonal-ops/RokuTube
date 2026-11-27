@@ -1,0 +1,27 @@
+<component name="VideoPlayerButton" extends="Group">
+    <interface>
+        <field id="backgroundColor" type="color" value="#1C1E26" />
+        <field id="focusedBackgroundColor" type="color" value="#E50914" />
+        <field id="iconUri" type="uri" alias="icon.uri" />
+        <field id="iconUri2" type="uri" alias="icon2.uri" />
+        <field id="toggleState" type="boolean" value="true" />
+        <field id="iconColor" type="color" value="#F0F0F5" />
+        <field id="focusedIconColor" type="color" value="#FFFFFF" />
+        <field id="focused" type="boolean" value="false" />
+        <field id="nudge" type="boolean" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayerDev/VideoPlayerButton/VideoPlayerButton.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Group id="anchor">
+            <Poster id="background" uri="pkg:/images/icons/player/white-circle.png" width="42" height="42">
+                <Poster id="icon" width="42" height="42" />
+                <Poster id="icon2" width="42" height="42" visible="false" />
+            </Poster>
+        </Group>
+        <Animation id="nudgeAnim" optional="true" duration="0.22" easeFunction="outCubic">
+            <Vector2DFieldInterpolator id="nudgeScale" key="[ 0.0, 0.45, 1.0 ]" keyValue="[ [ 1.0, 1.0 ], [ 1.09, 1.09 ], [ 1.0, 1.0 ] ]" fieldToInterp="anchor.scale" />
+        </Animation>
+    </children>
+</component>

@@ -1,0 +1,32 @@
+<component name="ChannelContentNode" extends="ContentNode">
+    <interface>
+        <field id="type" type="string" value="channel" />
+        <field id="loadState" type="string" />
+        <field id="feedSourcesIndex" type="integer" value="-1" />
+        <field id="HDItemWidth" type="float" value="196" />
+        <field id="_author" type="string" />
+        <field id="authorId" type="string" />
+        <field id="authorSubTitle" type="string" />
+        <field id="banner" type="string" />
+        <field id="channelHandle" type="string" />
+        <field id="description" type="string" />
+        <field id="subCount" type="integer" />
+        <field id="subCountText" type="string" />
+        <field id="tabs" type="array" />
+        <field id="tabsParams" type="assocarray" />
+        <field id="tabsTitles" type="assocarray" />
+        <field id="thumbnail" type="string" />
+        <field id="videoCount" type="integer" />
+        <field id="videoCountText" type="string" />
+        <function name="LoadChannel" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/ContentNode/ChannelContentNode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

@@ -1,0 +1,31 @@
+<component name="HomeScreen" extends="Group">
+    <interface>
+        <field id="navBar" type="node" />
+        <field id="invidious" type="node" />
+        <field id="preferences" type="node" />
+        <field id="feedFile" type="string" value="libpkg:/config/default_home_layout.yaml" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <field id="supportsContextMenu" type="boolean" value="true" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+        <function name="GetContextMenuOptionsForItem" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/HomeScreen/HomeScreen_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/HomeScreen/HomeScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/HomeScreen/HomeScreenUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContextMenu/ContextMenuUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <VideoRowList itemComponentName="RowCell" id="rowList" translation="[0,50]" numRows="2" rowitemSize="[[350,196]]" rowItemSpacing="[[25,0]]" itemSize="[1280,326]" itemSpacing="[0,65]" rowLabelOffset="[[90,20]]" focusXOffset="[90]" showRowLabel="[true]" rowLabelFont="font:MediumBoldSystemFont" rowFocusAnimationStyle="floatingfocus" variableWidthItems="true" focusBitmapUri="pkg:/images/focus-glow-padding-30.$$RES$$.9.png" focusBitmapBlendColor="0xE50914FF" />
+    </children>
+</component>

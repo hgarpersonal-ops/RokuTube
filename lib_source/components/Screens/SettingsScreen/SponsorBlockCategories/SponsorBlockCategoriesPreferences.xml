@@ -1,0 +1,39 @@
+<component name="SponsorBlockCategoriesPreferences" extends="Group">
+    <interface>
+        <field id="value" type="assocarray" onChange="OnValueChange" />
+        <field id="save" type="boolean" alwaysNotify="true" />
+        <field id="appController" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/SponsorBlockCategories/SponsorBlockCategoriesPreferences_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/SponsorBlockCategories/SponsorBlockCategoriesPreferences.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/SponsorBlock/SponsorBlockConfig.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ColorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1280" height="720" color="#000000" opacity="0.5" />
+        <Rectangle width="720" height="600" translation="[300,60]" color="#121318">
+            <Label width="720" horizAlign="center" translation="[0,38]" text="Categories">
+                <Font role="font" uri="font:SystemFontFile" size="24" />
+            </Label>
+            <MarkupGrid id="categoryList" itemComponentName="SponsorBlockCategoryListItem" itemSize="[640,32]" itemSpacing="[0,10]" numColumns="1" numRows="10" vertFocusAnimationStyle="floatingFocus" translation="[40,90]" focusBitmapUri="pkg:/images/focus-glow-padding-30.$$RES$$.9.png" />
+            <ButtonEx id="saveButton" iconVisible="false" text="Save" padding="[30,30]" translation="[340,520]" />
+            <ButtonEx id="closeButton" iconVisible="false" text="Close" padding="[30,30]" translation="[496,520]" />
+        </Rectangle>
+    </children>
+</component>

@@ -1,0 +1,27 @@
+<component name="BootstrapScene" extends="Scene">
+    <interface>
+        <field id="exitChannel" type="bool" alwaysNotify="true" />
+        <field id="launchArgs" type="assocarray" />
+        <field id="inputArgs" type="assocarray" alwaysNotify="true" />
+        <field id="playletLibLoadedUrl" type="assocarray" />
+        <field id="libSceneCreated" type="bool" />
+        <field id="systemLogEvent" type="assocarray" alwaysNotify="true" />
+        <field id="enableSystemLogType" type="string" />
+        <field id="lastExitInfo" type="assocarray" />
+        <function name="CreateInputTransportEventsHandler" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Dialog.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Manifest.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/source/PlayletLibUrls.brs" />
+    <script type="text/brightscript" uri="pkg:/components/BootstrapScene/BootstrapScene.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Logger.brs" />
+    <script type="text/brightscript" uri="pkg:/components/BootstrapScene/LoadingMessages.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Group id="MainSceneContainer" />
+        <Poster id="SplashBackground" width="1280" height="720" uri="pkg:/images/splash-screen_hd.jpg" visible="true" />
+        <Video id="IntroVideo" width="1280" height="720" translation="[0,0]" visible="false" />
+        <LoadingIndicator id="LoadingIndicator" visible="false" />
+    </children>
+</component>

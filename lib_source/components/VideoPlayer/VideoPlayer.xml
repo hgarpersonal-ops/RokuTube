@@ -1,0 +1,65 @@
+<component name="VideoPlayer" extends="Video">
+    <interface>
+        <field id="appController" type="node" />
+        <field id="jobQueue" type="node" />
+        <field id="container" type="node" />
+        <field id="notifications" type="node" />
+        <field id="videoQueue" type="node" />
+        <field id="preferences" type="node" />
+        <field id="innertube" type="node" />
+        <field id="invidious" type="node" />
+        <field id="webServer" type="node" />
+        <field id="loungeService" type="node" />
+        <field id="profilesService" type="node" />
+        <field id="previousPlayer" type="node" />
+        <field id="minRect" type="rect2D" value="[834,460,426,240]" />
+        <field id="maxRect" type="rect2D" value="[0,0,1280,720]" />
+        <field id="chapter" type="string" alias="chapterLabel.text" />
+        <field id="showFullScreenHint" type="boolean" alwaysNotify="true" onChange="OnShowFullScreenHint" />
+        <field id="close" type="boolean" alwaysNotify="true" onChange="OnClose" />
+        <field id="setSeek" type="float" alwaysNotify="true" onChange="OnSetSeek" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <function name="PlayWithContent" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoPlayer_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoPlayer.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoQueue/VideoQueueUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousToContentNode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/LocaleUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoPlayerStyle.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayer/SponsorBlock.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/SponsorBlock/Notifications/SponsorBlockNotificationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayer/Lounge.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeMessages.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Label id="chapterLabel" width="350" height="25" horizAlign="center" vertAlign="center" font="font:SmallestSystemFont" />
+        <Timer id="chapterLabelTimer" repeat="true" duration="0.5" />
+        <Animation id="minimizeAnimation" duration="0.3" optional="true">
+            <FloatFieldInterpolator id="widthInterpolator" key="[0.0, 0.5, 1.0]" fieldToInterp="VideoPlayer.width" />
+            <FloatFieldInterpolator id="heightInterpolator" key="[0.0, 0.5, 1.0]" fieldToInterp="VideoPlayer.height" />
+            <Vector2DFieldInterpolator id="translationInterpolator" key="[0.0, 0.5, 1.0]" fieldToInterp="VideoPlayer.translation" />
+        </Animation>
+        <Rectangle id="fullScreenHint" height="26" color="0x000000" opacity="0.8" visible="false">
+            <Label id="fullScreenHintLabel" text="Press Options (*) for full screen" height="26" color="0xFFFFFF" horizAlign="center" vertAlign="center" font="font:SmallestSystemFont" />
+            <Timer id="fullScreenHintTimer" duration="5" />
+            <Timer id="trickplayUITimer" duration="5" />
+        </Rectangle>
+    </children>
+</component>

@@ -1,0 +1,80 @@
+<component name="InvidiousInstanceSettings" extends="Group">
+    <interface>
+        <field id="text" type="string" alias="textEditBox.text" />
+        <field id="save" type="boolean" alwaysNotify="true" />
+        <field id="appController" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/InvidiousInstance/InvidiousInstanceSettings_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/InvidiousInstance/InvidiousInstanceSettings.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/OptionUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpClient.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CancellationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpCache.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/LiveStreamInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/InnertubeService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ObjectUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SubscriptionEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Context.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchFilters.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/protos/params.proto.gen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Encoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Decoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryWriter.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryReader.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ByteArrayUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Parser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NodesParser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/ResolveUrlEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PlayerEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PoTokens.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PostLiveDvrInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OTFSegmentInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OAuth.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NextEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/GetDrmLicenseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/BrowseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContentNode/ProfileContentAuthTokenUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1280" height="720" color="#000000" opacity="0.5" />
+        <Rectangle width="960" height="600" translation="[160,60]" color="#121318">
+            <Label text="Invidious custom instance" horizAlign="center" width="960" translation="[0,13]" />
+            <TextEditBox id="textEditBox" width="480" height="50" translation="[170,50]" />
+            <ButtonEx id="editButton" iconUri="pkg:/images/icons/edit.png" height="50" iconWidth="22" iconHeight="22" text="Edit" translation="[670,50]" />
+            <LayoutGroup layoutDirection="horiz" horizAlignment="center" vertAlignment="center" itemSpacings="[30,30]" translation="[480,125]">
+                <Rectangle width="250" height="1" />
+                <Label text="Or" />
+                <Rectangle width="250" height="1" />
+            </LayoutGroup>
+            <Label text="Invidious public instances" horizAlign="center" width="960" translation="[0,145]" />
+            <InvidiousPublicInstances id="instances" translation="[50,190]" />
+            <ButtonEx id="testButton" text="Test instance" iconVisible="false" padding="[30,30]" translation="[300,510]" />
+            <ButtonEx id="saveButton" text="Save" iconVisible="false" padding="[30,30]" translation="[545,510]" />
+        </Rectangle>
+    </children>
+</component>

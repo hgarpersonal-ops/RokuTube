@@ -1,0 +1,17 @@
+<component name="Preferences" extends="Node">
+    <interface>
+        <field id="__version" type="integer" value="9" />
+        <field id="prefsModel" type="array" />
+        <field id="preferenceFields" type="assocarray" />
+        <function name="GetUserPreferences" />
+        <function name="ApplyUserPreferences" />
+        <function name="ClearUserPreferences" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Services/Preferences/Preferences.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

@@ -1,0 +1,21 @@
+<component name="LoadBufferSpinner" extends="Group">
+    <interface>
+        <field id="mode" type="integer" value="0" />
+        <field id="title" type="string" alias="loadingTitleLabel.text" />
+        <field id="secondaryTitle" type="string" alias="loadingSecondaryTitleLabel.text" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayerDev/LoadBufferSpinner/LoadBufferSpinner.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <LayoutGroup id="loadingTitleArea" translation="[68, 40]" layoutDirection="vert" itemSpacings="[5]" visible="false">
+            <Label id="loadingTitleLabel" width="900" wrap="true" maxLines="3" color="0xFEFEFEFF" horizAlign="left">
+                <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+            </Label>
+            <Label id="loadingSecondaryTitleLabel" width="900" height="26" color="0xFEFEFEFF" horizAlign="left" vertAlign="top" wrap="false">
+                <Font role="font" uri="font:SystemFontFile" size="24" />
+            </Label>
+        </LayoutGroup>
+        <BusySpinner id="spinner" translation="[600, 320]" visible="false" spinInterval="1" uri="pkg:/images/icons/player/Spinner_MH.png" />
+    </children>
+</component>

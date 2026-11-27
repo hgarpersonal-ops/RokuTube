@@ -1,0 +1,89 @@
+<component name="RemoteScreen" extends="Group">
+    <interface>
+        <field id="navBar" type="node" />
+        <field id="webServer" type="node" />
+        <field id="loungeService" type="node" />
+        <field id="jobQueue" type="node" />
+        <field id="url" type="string" onChange="OnUrlSet" />
+        <field id="qrCodeUrl" type="string" onChange="OnUrlSet" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/RemoteScreen/RemoteScreen_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/RemoteScreen/RemoteScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Group id="noInternet" visible="false">
+            <Label height="720" width="920" font="font:SmallSystemFont" horizAlign="center" vertAlign="center" text="Could not get IP address: are we connected to the internet?" wrap="true" translation="[145,0]" />
+        </Group>
+        <Group id="yesInternet" visible="false">
+            <LayoutGroup translation="[640,360]" layoutDirection="horiz" vertAlignment="center" horizAlignment="center" itemSpacings="[60]">
+                <LayoutGroup vertAlignment="center" itemSpacings="[30]">
+                    <SettingCategory id="WebAppButton" displayText="RokuTube Web App" description="Usa el control remoto de RokuTube en el navegador" maxWidth="540" />
+                    <SettingCategory id="LinkWithWiFiButton" displayText="Link with Wi-Fi" description="Transmitir desde la app de YouTube a RokuTube" maxWidth="540" />
+                    <SettingCategory id="LinkWithTvButton" displayText="Link with TV code" description="Transmitir desde la app de YouTube a RokuTube" maxWidth="540" />
+                </LayoutGroup>
+                <Group>
+                    <LayoutGroup id="WebAppPanel" itemSpacings="[15]">
+                        <Label width="400" height="30" font="font:SmallBoldSystemFont" horizAlign="center" vertAlign="center" text="Scan the QR code" />
+                        <QrCodePoster id="WebAppQrCodePoster" height="400" width="400" loadHeight="400" loadWidth="400" padding="20" />
+                        <Label id="WebAppUrlLabel" width="400" height="30" font="font:SmallBoldSystemFont" horizAlign="center" vertAlign="center" />
+                    </LayoutGroup>
+                    <LayoutGroup id="LinkWithWiFiPanel" itemSpacings="[12]" vertAlignment="center" translation="[0,245]">
+                        <LayoutGroup layoutDirection="horiz" itemSpacings="[15]">
+                            <Label text="1." font="font:SmallSystemFont" />
+                            <Label font="font:SmallSystemFont" width="380" wrap="true" text="On your phone, connect to the same Wi-Fi network as this device." />
+                        </LayoutGroup>
+                        <LayoutGroup layoutDirection="horiz" itemSpacings="[15]">
+                            <Label text="2." font="font:SmallSystemFont" />
+                            <Label font="font:SmallSystemFont" width="380" wrap="true" text="Open the YouTube app on your phone." />
+                        </LayoutGroup>
+                        <LayoutGroup layoutDirection="horiz" itemSpacings="[15]">
+                            <Label text="3." font="font:SmallSystemFont" />
+                            <MultiStyleLabel text="Tap the cast icon and select this device." id="WifiInstructionWithDeviceNameLabel" width="380" wrap="true" />
+                        </LayoutGroup>
+                        <Label text="Roku connected to:" translation="[0,220]">
+                            <Font role="font" uri="font:SystemFontFile" size="20" />
+                        </Label>
+                        <Label id="WifiNameLabel" color="#4287f5" translation="[0,250]">
+                            <Font role="font" uri="font:MediumSystemFontFile" size="28" />
+                        </Label>
+                    </LayoutGroup>
+                    <LayoutGroup id="LinkWithTvPanel" itemSpacings="[12,12,25]" vertAlignment="center" translation="[0,245]">
+                        <LayoutGroup layoutDirection="horiz" itemSpacings="[15]">
+                            <Label text="1." font="font:SmallSystemFont" />
+                            <Label font="font:SmallSystemFont" width="380" wrap="true" text="On your phone, open the YouTube app." />
+                        </LayoutGroup>
+                        <LayoutGroup layoutDirection="horiz" itemSpacings="[15]">
+                            <Label text="2." font="font:SmallSystemFont" />
+                            <Label font="font:SmallSystemFont" width="380" wrap="true" text="Tap the cast icon." />
+                        </LayoutGroup>
+                        <LayoutGroup layoutDirection="horiz" itemSpacings="[15]">
+                            <Label text="3." font="font:SmallSystemFont" />
+                            <Label font="font:SmallSystemFont" width="380" wrap="true" text="Tap 'Link with TV code' and enter the code below." />
+                        </LayoutGroup>
+                        <Label id="LinkCodeLabel" font="font:LargeBoldSystemFont" color="#4287f5">
+                            <Font role="font" uri="font:MediumSystemFontFile" size="48" />
+                        </Label>
+                    </LayoutGroup>
+                </Group>
+            </LayoutGroup>
+        </Group>
+    </children>
+</component>

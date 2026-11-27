@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="SponsorBlockSegmentViewedJob" extends="BaseJob">
+    <script type="text/brightscript" uri="pkg:/components/Services/SponsorBlock/SponsorBlockSegmentViewedJob.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/SponsorBlock/SponsorBlockService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpClient.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpCache.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/SponsorBlock/SponsorBlockConfig.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ColorUtils.brs" />
+</component>

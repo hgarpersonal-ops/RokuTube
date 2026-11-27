@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="GenerateQrCodeJob" extends="BaseJob">
+    <script type="text/brightscript" uri="pkg:/components/QrCodePoster/GenerateQrCodeJob.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QrImage.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRCode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRUtil.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRRSBlock.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRPolynomial.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRMath.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRData_Numeric.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRData_Byte.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRData_AlphaNumeric.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRCode.exports.brs" />
+    <script type="text/brightscript" uri="pkg:/source/QrCode/QRBitBuffer.brs" />
+</component>

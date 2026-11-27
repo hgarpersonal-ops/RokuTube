@@ -1,0 +1,6 @@
+<component name="BackendTypeContentNode" extends="ContentNode">
+    <interface>
+        <field id="backendLogoUri" type="uri" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

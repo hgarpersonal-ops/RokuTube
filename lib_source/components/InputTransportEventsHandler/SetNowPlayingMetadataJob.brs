@@ -1,0 +1,9 @@
+function ExecuteJob() as void
+    appManager = CreateObject("roAppManager")
+    if appManager = invalid
+        JobError("Failed to create roAppManager object")
+        return
+    end if
+    input = JobGetInput()
+    appManager.SetNowPlayingContentMetaData(input.metadata)
+end function

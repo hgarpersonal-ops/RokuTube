@@ -1,0 +1,42 @@
+<component name="NavBar" extends="Group">
+    <interface>
+        <field id="screensContainer" type="node" />
+        <field id="appController" type="node" />
+        <field id="content" type="node" alias="ItemsList.content" />
+        <field id="itemsList" type="node" />
+        <field id="initialFocus" type="int" value="-1" />
+        <field id="screenOffset" type="float" value="170" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/NavBar/NavBar_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/NavBar/NavBar.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle id="SideBar" width="170" height="720" color="#111217" opacity="0.96" translation="[62,0]" visible="false" />
+        <Rectangle id="Background" height="720" width="62" color="#111217" opacity="0.92">
+            <Poster id="LogoFav" width="42" height="42" translation="[10, 44]" uri="pkg:/images/logo-fav.png" />
+            <Poster id="Logo" width="124" height="49" translation="[16, 38]" opacity="0" uri="pkg:/images/logo-dark.png">
+                <Label id="ByWastrikeLabel" text="by wastrike" translation="[2, 52]" width="160" color="#FF3B47">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="15" />
+                </Label>
+                <AppVersionLabel fontUri="font:SystemFontFile" fontSize="14" color="#8E919E" translation="[2, 72]" />
+            </Poster>
+            <MarkupList id="ItemsList" itemSize="[190,50]" itemComponentName="NavBarComponent" focusFootprintBitmapUri="" focusBitmapUri="pkg:/images/white.$$RES$$.9.png" focusBitmapBlendColor="0xE50914FF" vertFocusAnimationStyle="floatingFocus" numRows="7" scrollSpeed="99999" itemSpacing="[0, 14]" translation="[13, 155]" />
+        </Rectangle>
+        <Animation id="FadeAnimation" duration="0.28" easeFunction="outCubic">
+            <FloatFieldInterpolator id="SideBarFadeInterpolator" key="[0.0, 0.5, 1.0]" keyValue="[0.0, 0.65, 1.0]" fieldToInterp="SideBar.opacity" />
+            <FloatFieldInterpolator id="LogoFadeInterpolator" key="[0.0, 0.5, 1.0]" keyValue="[0.0, 0.65, 1.0]" fieldToInterp="Logo.opacity" />
+            <FloatFieldInterpolator id="LogoFavFadeInterpolator" key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.35, 0.0]" fieldToInterp="LogoFav.opacity" />
+            <FloatFieldInterpolator id="BackgroundFadeInterpolator" key="[0.0, 0.5, 1.0]" keyValue="[0.92, 0.96, 0.98]" fieldToInterp="Background.opacity" />
+        </Animation>
+    </children>
+</component>

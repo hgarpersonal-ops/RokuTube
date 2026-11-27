@@ -1,0 +1,49 @@
+'import "HomeScreenUtils.bs"
+'import "pkg:/components/ContextMenu/ContextMenuUtils.bs"
+'import "pkg:/components/Navigation/Navigation.bs"
+'import "pkg:/source/utils/FocusManagement.bs"
+'import "pkg:/source/utils/Locale.bs"
+'import "pkg:/source/utils/RemoteKeys.bs"
+
+function Init()
+    InitializeBindings() ' auto-generated!
+    m.top.focusable = true
+    m.rowList = m.top.FindNode("rowList")
+    m.rowList.screen = m.top
+end function
+
+function OnNodeReady()
+    SetNavigation(invalid, "back", m.navBar)
+    SetNavigation(invalid, "left", m.navBar)
+    m.rowList.callfunc("BindNode", invalid)
+    
+    m.preferences.observeFieldScoped("misc.home_screen_layout", FuncName(OnHomeLayoutChange))
+    OnHomeLayoutChange()
+end function
+
+function OnHomeLayoutChange() as void
+    m.rowList.feeds = HomeScreenUtils_GetFeed(m.top.feedFile, m.preferences)
+end function
+
+function OnFocusChange() as void
+    if not m.top.focus
+        return
+    end if
+    NodeSetFocus(m.rowList, true)
+end function
+
+function OnKeyEvent(key as string, press as boolean) as boolean
+    if NavigationKeyHandler(key, press).handled
+        return true
+    end if
+    return false
+end function
+
+function GetContextMenuOptionsForItem(_rowItem as object) as object
+    refresh = ContextMenuUtils_CreateOption(Tr("Refresh Home"), m.rowList, "Refresh", [
+        invalid
+    ])
+    return [
+        refresh
+    ]
+end function

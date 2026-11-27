@@ -1,0 +1,8 @@
+<component name="Clock" extends="Label">
+    <interface>
+        <field id="dispose" type="boolean" alwaysNotify="true" onChange="OnDispose" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Clock/Clock.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

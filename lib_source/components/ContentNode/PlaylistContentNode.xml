@@ -1,0 +1,34 @@
+<component name="PlaylistContentNode" extends="ContentNode">
+    <interface>
+        <field id="type" type="string" value="playlist" />
+        <field id="loadState" type="string" />
+        <field id="isLoading" type="boolean" />
+        <field id="feedSourcesIndex" type="integer" value="-1" />
+        <field id="continuation" type="string" />
+        <field id="_author" type="string" />
+        <field id="authorId" type="string" />
+        <field id="playlistId" type="string" />
+        <field id="thumbnail" type="uri" />
+        <field id="thumbnailBackground" type="uri" />
+        <field id="updated" type="integer" />
+        <field id="updatedText" type="string" />
+        <field id="videoCount" type="integer" value="-1" />
+        <field id="videoCountText" type="string" />
+        <field id="viewCount" type="integer" />
+        <field id="viewCountText" type="string" />
+        <field id="statsText" type="string" />
+        <field id="videoId" type="string" />
+        <field id="lines" type="stringarray" />
+        <function name="LoadPlaylistPage" />
+        <function name="LoadPlaylistAll" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/ContentNode/PlaylistContentNode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

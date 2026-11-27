@@ -1,0 +1,6 @@
+<component name="AppVersionLabel" extends="SimpleLabel">
+    <script type="text/brightscript" uri="pkg:/components/NavBar/AppVersionLabel.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/ApplicationInfo/LibManifestUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

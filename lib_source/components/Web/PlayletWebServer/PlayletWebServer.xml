@@ -1,0 +1,67 @@
+<component name="PlayletWebServer" extends="WebServer">
+    <interface>
+        <field id="appController" type="node" />
+        <field id="preferences" type="node" />
+        <field id="innertube" type="node" />
+        <field id="invidious" type="node" />
+        <field id="profilesService" type="node" />
+        <field id="applicationInfo" type="node" />
+        <field id="videoQueue" type="node" />
+        <field id="bookmarksService" type="node" />
+        <field id="loungeService" type="node" />
+        <field id="jobQueue" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <function name="GetServerAddress" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/PlayletWebServer_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/PlayletWebServer.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/WebSockets/WebSocketMiddleware.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Middleware/HttpStaticFilesRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Middleware/EtagMiddleware.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Middleware/EtagUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Middleware/CsrfMiddleware.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/WebServer/Middleware/CorsMiddleware.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/ViewRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoQueue/VideoQueueUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousToContentNode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/LocaleUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/PlaylistView/PlaylistUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ChannelView/ChannelUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/VideoQueueRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/StateApiRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/SearchHistoryRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/SearchHistory/SearchHistoryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ArrayUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/RegistryRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/ProfilesRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/PreferencesRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/PlayletLibUrlsRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/PlayletInvidiousBackendRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/InvidiousRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/InnertubeRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/DrmLicenseRequests.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Telemetry/VideoLoadHandoff.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/HomeRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/HomeLayoutRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/HomeScreen/HomeScreenUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/HlsRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/DialRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/XmlObject.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/DashRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Dash/LiveHeadChecks.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Dash/DashManifest.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CodecCapabilities.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/CacheRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CacheUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/JobSystem/JobSystem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Web/PlayletWebServer/Middleware/BookmarksRouter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/BookmarksService/BookmarksServiceUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

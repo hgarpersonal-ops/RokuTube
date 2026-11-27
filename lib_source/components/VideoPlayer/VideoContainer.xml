@@ -1,0 +1,6 @@
+<component name="VideoContainer" extends="Group">
+    <interface>
+        <field id="fullscreen" type="boolean" value="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

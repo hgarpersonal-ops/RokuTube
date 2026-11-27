@@ -1,0 +1,80 @@
+<component name="LoungeService" extends="Task">
+    <interface>
+        <field id="deviceId" type="string" />
+        <field id="deviceName" type="string" />
+        <field id="screenId" type="string" />
+        <field id="loungeToken" type="string" />
+        <field id="credentialTransferToken" type="assocarray" />
+        <field id="join" type="boolean" alwaysNotify="true" />
+        <field id="outgoingMessages" type="array" alwaysNotify="true" />
+        <field id="videoQueue" type="node" />
+        <field id="notifications" type="node" />
+        <field id="invidious" type="node" />
+        <field id="isRunning" type="boolean" />
+        <field id="shouldQuit" type="boolean" alwaysNotify="true" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <function name="StartService" />
+        <function name="StopService" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeService_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeService.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeSession.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeApi.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpClient.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ErrorUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CancellationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MessagePortUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/AssertUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/services/HttpCache.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/Notifications/DeviceConnectedNotificationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeVideoQueue.brs" />
+    <script type="text/brightscript" uri="pkg:/components/VideoQueue/Notifications/VideoQueueNotificationUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousToContentNode.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/TimeUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/LocaleUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/MathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Invidious/InvidiousService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/OptionUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/LiveStreamInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/InnertubeService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ObjectUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SubscriptionEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Context.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchFilters.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/protos/params.proto.gen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Encoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/Decoder.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryWriter.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Protobuf/BinaryReader.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/ByteArrayUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/SearchEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/Parser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NodesParser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/ResolveUrlEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PlayerEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PoTokens.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/PostLiveDvrInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OTFSegmentInfo.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/OAuth.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/NextEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/GetDrmLicenseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/Innertube/BrowseEndpoint.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContentNode/ProfileContentAuthTokenUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeMessages.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Services/LoungeService/LoungeBackchannel.brs" />
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/OnNodeReadyNoOp.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

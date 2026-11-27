@@ -1,0 +1,30 @@
+<component name="BookmarksService" extends="Node">
+    <interface>
+        <field id="__version" type="integer" value="1" />
+        <field id="content" type="node" />
+        <field id="contentChange" type="boolean" alwaysNotify="true" />
+        <field id="supportsContextMenu" type="boolean" value="true" />
+        <function name="AddFeedSourceBookmark" />
+        <function name="AddVideoBookmark" />
+        <function name="AddPlaylistBookmark" />
+        <function name="AddPlaylistBookmarkWithSpread" />
+        <function name="AddChannelBookmark" />
+        <function name="AddChannelBookmarkWithSpread" />
+        <function name="RemoveBookmark" />
+        <function name="GetMenuForVideo" />
+        <function name="GetMenuForPlaylist" />
+        <function name="GetMenuForChannel" />
+        <function name="GetContextMenuOptionsForItem" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Services/BookmarksService/BookmarksService.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/CryptoUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ContextMenu/ContextMenuUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <ContentNode id="content" />
+    </children>
+</component>

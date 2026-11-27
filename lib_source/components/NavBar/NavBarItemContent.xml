@@ -1,0 +1,9 @@
+<component name="NavBarItemContent" extends="ContentNode">
+    <interface>
+        <field id="screen" type="string" />
+        <field id="icon" type="string" />
+        <field id="text" type="string" />
+        <field id="isProfile" type="boolean" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

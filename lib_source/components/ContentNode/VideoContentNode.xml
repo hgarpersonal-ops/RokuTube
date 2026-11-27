@@ -1,0 +1,25 @@
+<component name="VideoContentNode" extends="ContentNode">
+    <interface>
+        <field id="type" type="string" value="video" />
+        <field id="index" type="integer" value="-1" />
+        <field id="feedSourcesIndex" type="integer" value="-1" />
+        <field id="queueIndex" type="integer" value="-1" />
+        <field id="_author" type="string" />
+        <field id="authorId" type="string" />
+        <field id="isUpcoming" type="boolean" />
+        <field id="lengthSeconds" type="integer" />
+        <field id="lengthText" type="string" />
+        <field id="liveNow" type="boolean" />
+        <field id="premiereTimestampText" type="string" />
+        <field id="publishedText" type="string" />
+        <field id="thumbnail" type="uri" />
+        <field id="timestamp" type="integer" value="-1" />
+        <field id="title" type="string" />
+        <field id="videoId" type="string" />
+        <field id="viewCountText" type="string" />
+        <field id="lines" type="stringarray" />
+        <field id="videoInfo" type="string" />
+        <field id="percentDurationWatched" type="float" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

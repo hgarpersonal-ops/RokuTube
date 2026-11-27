@@ -1,0 +1,28 @@
+<component name="PlaylistRowCell" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="OnContentSet" />
+        <field id="type" type="string" value="playlist" />
+        <field id="title" type="string" alias="titleLabel.text" />
+        <field id="author" type="string" alias="authorLabel.text" />
+        <field id="updated" type="string" alias="updatedLabel.text" />
+        <field id="thumbnailUri" type="uri" alias="thumbnail.uri" />
+        <field id="videoCount" type="string" alias="videoCountLabel.text" />
+        <field id="videoCountRectVisible" type="boolean" alias="videoCountRect.visible" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/VideoFeed/VideoRowCell/PlaylistRowCell.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <LayoutGroup itemSpacings="[20,5,4]">
+            <Poster id="thumbnail" loadDisplayMode="scaleToZoom" width="350" height="196" failedBitmapUri="pkg:/images/thumbnail-missing.jpg">
+                <Rectangle id="videoCountRect" width="60" height="26" color="0x0D0E12" opacity="0.88" translation="[290, 162]">
+                    <Label height="26" id="videoCountLabel" horizAlign="center" vertAlign="center" color="#F5F5F7" font="font:SmallestSystemFont" translation="[8, 0]" />
+                </Rectangle>
+            </Poster>
+            <Label id="titleLabel" width="350" color="#F5F5F7" font="font:SmallBoldSystemFont" maxLines="2" wrap="true" />
+            <Label id="authorLabel" width="350" height="26" color="#A0A3B1" font="font:SmallSystemFont" />
+            <Label id="updatedLabel" width="350" height="26" color="#787B8A" font="font:SmallSystemFont" />
+        </LayoutGroup>
+    </children>
+</component>

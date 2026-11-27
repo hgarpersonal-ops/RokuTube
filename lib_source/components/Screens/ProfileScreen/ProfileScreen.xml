@@ -1,0 +1,32 @@
+<component name="ProfileScreen" extends="Group">
+    <interface>
+        <field id="navBar" type="node" />
+        <field id="profilesService" type="node" />
+        <field id="appController" type="node" />
+        <field id="preferences" type="node" />
+        <field id="bindings" type="assocarray" onChange="OnBindingSetRegisterAutoBind" />
+        <field id="binding_done" type="boolean" onChange="OnNodeReady" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindNodeFieldsAndProps" />
+        <function name="BindScopeFields" />
+        <function name="BindNode" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/parts/AutoBind/AutoBind.part.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/ProfileScreen_bindings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/ProfileScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Logging.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/ProfileView/ProfileViewUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/LoginUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Dialog/DialogUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/StringUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/RegistryUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Screens/ProfileScreen/BackendTypeSelectionView/BackendTypeSelectionViewUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Navigation/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/NodePathUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <RowList id="ProfileRowList" translation="[0,160]" numRows="2" rowitemSize="[[240,340]]" rowItemSpacing="[[0,0]]" itemSize="[1280,500]" focusXOffset="[165]" itemComponentName="ProfileRowListCell" rowFocusAnimationStyle="floatingfocus" focusBitmapUri="pkg:/images/focus-glow-padding-30.$$RES$$.9.png" />
+    </children>
+</component>

@@ -1,0 +1,19 @@
+<component name="BooleanControl" extends="LayoutGroup">
+    <interface>
+        <field id="displayText" type="string" alias="Checkbox.title" />
+        <field id="description" type="string" alias="Description.text" />
+        <field id="value" type="boolean" alias="Checkbox.value" onChange="OnValueChange" />
+        <field id="focus" type="boolean" alwaysNotify="true" onChange="OnFocusChange" />
+        <function name="BindPreference" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Screens/SettingsScreen/BooleanControl.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Types.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/FocusManagement.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Checkbox id="Checkbox" wrapDividerHeight="0" wrapDividerBitmapUri="" />
+        <Label id="Description" width="450" color="0xb4b4b4ff" wrap="true">
+            <Font role="font" uri="font:SystemFontFile" size="18" />
+        </Label>
+    </children>
+</component>
