@@ -2,6 +2,7 @@
 lib/playlet-lib.zip
 dist/
 *.zip
+!RokuTube-by-wastrike.zip
 
 # Backup / editor scratch files
 *.bak
