@@ -33,6 +33,6 @@ requires_widevine_drm=1
 requires_widevine_version=1.0
 
 playlet_lib_zip_embedded_url=pkg:/lib/playlet-lib.zip
-rokutube_ota_repo=
+rokutube_ota_repo=hgarpersonal-ops/RokuTube
 
 bs_const=DEBUG=false;TEST_MODE=false;DEBUG_FALLBACK_TO_EMBEDDED=true
