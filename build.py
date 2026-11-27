@@ -90,7 +90,7 @@ def build():
 
     with zipfile.ZipFile(DIST_CHANNEL_ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("manifest", manifest_content.encode("utf-8"))
-        for item in ["components", "source", "images", "lib", "videos"]:
+        for item in ["LICENSE", "components", "source", "images", "lib", "videos"]:
             item_path = os.path.join(ROOT_DIR, item)
             if os.path.isfile(item_path):
                 z.write(item_path, item)

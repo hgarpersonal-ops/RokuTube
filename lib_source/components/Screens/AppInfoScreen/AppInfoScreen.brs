@@ -57,8 +57,17 @@ function UpdateKeyValueList()
     while m.keyValueList.getChildCount() > 0
         m.keyValueList.removeChildIndex(0)
     end while
-    brandNode = m.keyValueList.createChild("ContentNode")
-    brandNode.title = "RokuTube by wastrike (Sin Anuncios)"
+    creditLines = [
+        "RokuTube by wastrike (Sin Anuncios)"
+        "Basado en Playlet - Copyright (C) 2025 Brahim Hadriche"
+        "Proyecto original: https://github.com/iBicha/playlet"
+        "Licencia: GNU Affero General Public License v3.0 (AGPL-3.0)"
+        "OTA Repo: https://github.com/hgarpersonal-ops/RokuTube"
+    ]
+    for each line in creditLines
+        node = m.keyValueList.createChild("ContentNode")
+        node.title = line
+    end for
     for each item in m.displayNames
         value = (bslib_toString(item.displayText) + ": " + bslib_toString(m.appInfo[item.key]))
         contentNode = m.keyValueList.createChild("ContentNode")
